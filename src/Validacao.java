@@ -130,4 +130,89 @@ public class Validacao {
 
         return true;
     }
+
+    public static boolean validarEmail(String email){
+        //primeira regra
+        if (email.isBlank()){
+            return false;
+        }
+        //segunda regra
+        if (!email.contains("@")){
+            return false;
+        }
+        //terceira regra
+        if (!email.contains(".")){
+            return false;
+        }
+        //quarta regra
+        if (email.indexOf("@") <= 0){
+            return false;
+        }
+        //quinta regra
+        int posicaoArroba = email.indexOf("@");
+        int posicaoPonto = email.lastIndexOf(".");
+        if (posicaoPonto < posicaoArroba){
+            return false;
+        }
+        //sexta regra
+        if (email.endsWith(".")){
+            return false;
+        }
+        //sétima regra
+        if (email.indexOf("@") != email.lastIndexOf("@")){
+            return false;
+        }
+
+        return true;
+    }
+
+    public static boolean valirdarSenha(String senha){
+        //primeira regra
+        if (senha.isBlank()){
+            return false;
+        }
+        //segunda regra
+        if (senha.length() < 8){
+            return false;
+        }
+        //terceira regra
+        boolean temMaiuscula = false;
+        for (int i = 0; i < senha.length(); i++) {
+            if (Character.isUpperCase(senha.charAt(i))){
+                temMaiuscula = true;
+                break;
+            }
+        }
+        //quarta regra
+        boolean temNumero = false;
+        for (int i = 0; i < senha.length(); i++) {
+            if (Character.isDigit(senha.charAt(i))){
+                temNumero = true;
+                break;
+            }
+        }
+        if (!temNumero){
+            return false;
+        }
+        //quinta regra
+        boolean temEspecial = false;
+
+        for (int i = 0; i < senha.length(); i++) {
+            if (!Character.isLetterOrDigit(senha.charAt(i))){
+                temEspecial = true;
+                break;
+            }
+        }
+
+        if (!temEspecial){
+            return false;
+        }
+
+
+
+
+
+
+        return true;
+    }
 }

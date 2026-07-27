@@ -53,13 +53,30 @@ void main(){
     }
 
     // email;
-    System.out.println("Digite seu E-mail:");
-    String email = sc.nextLine();
-    usuario.setEmail(email);
+    boolean emailValido = false;
+    while (!emailValido) {
+        System.out.println("Digite seu E-mail:");
+        String email = sc.nextLine();
+        if (Validacao.validarEmail(email)){
+            usuario.setEmail(email);
+            emailValido = true;
+        } else {
+            System.out.println("Email inválido. Digite novamente");
+        }
+    }
+
     // senha;
-    System.out.println("Digite sua senha:");
-    String senha = sc.nextLine();
-    usuario.setSenha(senha);
+    boolean senhaValida = false;
+    while (!senhaValida) {
+        System.out.println("Digite sua senha:");
+        String senha = sc.nextLine();
+        if (Validacao.valirdarSenha(senha)){
+            usuario.setSenha(senha);
+            senhaValida = true;
+        }else {
+            System.out.println("Senha inválida. Digite novamente");
+        }
+    }
     // cep;
     System.out.println("Digite seu Cep:");
     String cep = sc.nextLine();
