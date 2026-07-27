@@ -1,0 +1,133 @@
+import java.sql.Date;
+import java.sql.SQLOutput;
+import java.time.LocalDate;
+import java.time.Period;
+
+public class Validacao {
+    public static boolean validarNome(String nome){
+        //primeira regra
+        if (nome.isBlank()){
+            return false;
+        }
+        //segunda regra
+        if (nome.length() < 3){
+            return false;
+        }
+        //terceira regra
+        if (nome.length() > 100){
+            return false;
+        }
+        //quarta regra
+        if (!nome.matches("[A-Za-zÀ-ÿ ]+")) {
+            return false;
+        }
+
+        return true;
+    }
+
+    public static boolean validarDataNascimento(String data){
+        //primeira regra: data de nascimento não pode estar em branco
+        if (data.isBlank()){
+            return false;
+        }
+        //segunda regra: data de nascimento deve ser informada corretamente
+        try{
+            Date.valueOf(data);
+        } catch (Exception e) {
+            return false;
+        }
+        //terceira regra: data de nascimento não pode ser futura
+        LocalDate hoje = LocalDate.now();
+
+        LocalDate nascimento = LocalDate.parse(data);
+
+        if (nascimento.isAfter(hoje)){
+            return false;
+        }
+        //quarta regra: deve ser maior que 18 anos
+        Period idade = Period.between(nascimento,hoje);
+        if (idade.getYears() < 18){
+            return false;
+        }
+
+        return true;
+    }
+
+    public static boolean validarCPF(String cpf){
+        System.out.println("Recebi: " + cpf);
+        //primeira regra
+        if (cpf.isBlank()){
+            System.out.println("ERRO: VAZIO");
+            return false;
+        }
+        //segunda regra
+        if (cpf.length() != 11){
+            System.out.println("ERRO: GRANDE DEMAIS");
+            return false;
+        }
+        //terceira regra
+        if (!cpf.matches("\\d+")){
+            System.out.println("ERRO: POSSUI LETRAS ");
+            return false;
+        }
+        //quarta regra
+
+        boolean todosIguais = true;
+
+        for (int i = 1; i < cpf.length(); i++) {
+            if (cpf.charAt(i) != cpf.charAt(0)){
+                todosIguais = false;
+                break;
+            }
+        }
+
+        if (todosIguais){
+            System.out.println("ERRO: TODOS IGUAIS");
+            return false;
+        }
+        //quinta regra
+        int soma = 0;
+        for (int i = 0; i < 9; i++) {
+            int numero =  cpf.charAt(i) - '0';
+            int peso = 10 - i;
+            soma += numero * peso;
+        }
+
+        int resto = soma % 11;
+        int resultadoUm = 11 - (resto);
+
+        if (resultadoUm >= 10){
+            resultadoUm = 0;
+        }
+        if (resultadoUm != cpf.charAt(9) - '0'){
+            System.out.println("ERRO: PRIMEIRO DIGITO");
+            return false;
+        }
+
+        int somaDois = 0;
+        for (int i = 0; i < 10; i++) {
+            int numero;
+            if ( i == 9){
+                numero = resultadoUm;
+            }else {
+                numero = cpf.charAt(i) - '0';
+            }
+
+            int peso = 11 - i;
+            somaDois += numero * peso;
+        }
+
+        int restoDois = somaDois % 11;
+        int resultadoDois = 11 - (restoDois);
+
+        if (resultadoDois >= 10){
+            resultadoDois = 0;
+        }
+        if (resultadoDois != cpf.charAt(10) - '0'){
+            System.out.println("ERRO: SEGUNDO DIGITO");
+            return false;
+        }
+
+        return true;
+    }
+}
