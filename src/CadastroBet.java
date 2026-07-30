@@ -70,7 +70,7 @@ void main(){
     while (!senhaValida) {
         System.out.println("Digite sua senha:");
         String senha = sc.nextLine();
-        if (Validacao.valirdarSenha(senha)){
+        if (    Validacao.validarSenha(senha)){
             usuario.setSenha(senha);
             senhaValida = true;
         }else {
@@ -78,9 +78,18 @@ void main(){
         }
     }
     // cep;
-    System.out.println("Digite seu Cep:");
-    String cep = sc.nextLine();
-    usuario.setCep(cep);
+    boolean cepValido = false;
+    while (!senhaValida) {
+        System.out.println("Digite seu Cep:");
+        String cep = sc.nextLine();
+        if (Validacao.validarCEP(cep)){
+            usuario.setCep(cep);
+            cepValido = true;
+        }else {
+            System.out.println("Senha inválida. Digite novamente");
+        }
+    }
+
 
 
     UsuarioDAO dao = new UsuarioDAO();

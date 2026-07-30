@@ -2,6 +2,7 @@ import java.sql.Date;
 import java.sql.SQLOutput;
 import java.time.LocalDate;
 import java.time.Period;
+import java.lang.String;
 
 public class Validacao {
     public static boolean validarNome(String nome){
@@ -166,7 +167,7 @@ public class Validacao {
         return true;
     }
 
-    public static boolean valirdarSenha(String senha){
+    public static boolean validarSenha(String senha){
         //primeira regra
         if (senha.isBlank()){
             return false;
@@ -182,6 +183,10 @@ public class Validacao {
                 temMaiuscula = true;
                 break;
             }
+        }
+
+        if(!temMaiuscula){
+            return false;
         }
         //quarta regra
         boolean temNumero = false;
@@ -207,10 +212,35 @@ public class Validacao {
         if (!temEspecial){
             return false;
         }
+        return true;
+    }
 
+    public static boolean validarCEP(String cep){
+        //primeira regra
+        if (cep.isBlank()){
+            return false;
+        }
+        //segunda regra
+        if (cep.length() != 9){
+            return false;
+        }
+        //terceira regra
+        if (cep.charAt(5) != '-'){
+            return false;
+        }
+        //quarta regra
+        for (int i = 0; i < cep.length(); i++) {
 
+            if (i == 5){
+                continue;
+            }
+            //verificar se cep.charAt(i) é um número
+            if (!Character.isDigit(cep.charAt(i))){
+                return false;
+            }
 
-
+        }
+        //quinta regra
 
 
         return true;
