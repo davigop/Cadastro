@@ -55,20 +55,16 @@ public class Validacao {
     }
 
     public static boolean validarCPF(String cpf){
-        System.out.println("Recebi: " + cpf);
         //primeira regra
         if (cpf.isBlank()){
-            System.out.println("ERRO: VAZIO");
             return false;
         }
         //segunda regra
         if (cpf.length() != 11){
-            System.out.println("ERRO: GRANDE DEMAIS");
             return false;
         }
         //terceira regra
         if (!cpf.matches("\\d+")){
-            System.out.println("ERRO: POSSUI LETRAS ");
             return false;
         }
         //quarta regra
@@ -83,7 +79,6 @@ public class Validacao {
         }
 
         if (todosIguais){
-            System.out.println("ERRO: TODOS IGUAIS");
             return false;
         }
         //quinta regra
@@ -246,3 +241,4 @@ public class Validacao {
         return true;
     }
 }
+
