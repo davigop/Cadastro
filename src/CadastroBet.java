@@ -191,7 +191,78 @@ public static void menuUsuario(Usuario usuario){
             System.out.println("Cpf: " + usuario.getCpf());
             System.out.println("Email: " + usuario.getEmail());
             System.out.println("Cep: " + usuario.getCep());
-        case 2:
 
+            menuDados(usuario);
+            return;
+        case 2:
+        alterarSenha(usuario);
+        break;
+        case 3:
+            break;
     }
+}
+
+public static void alterarSenha(Usuario usuario) {
+
+    Scanner sc = new Scanner(System.in);
+    boolean senhaValida = false;
+    boolean senhaAtual = false;
+
+    String novaSenha = "";
+    String senhaAntiga = "";
+
+    while(!senhaAtual || senhaAntiga.equals("9999")) {
+        System.out.println("Use '9999' para parar.");
+        System.out.println("Digite sua senha atual.");
+        senhaAntiga = sc.nextLine();
+
+
+        if (senhaAntiga.equals(usuario.getSenha())) {
+            System.out.println("Senha correta, troque a senha.");
+            senhaAtual = true;
+
+        } else {
+            System.out.println("Senha incorreta. Tente novamente");
+            senhaAtual = false;
+        }
+    }
+
+
+    while (!senhaValida) {
+        System.out.println("Digite sua nova senha: ");
+        novaSenha = sc.nextLine();
+        
+        if (Validacao.validarSenha(novaSenha)) {
+            senhaValida = true;
+        }else {
+            System.out.println("Senha inválida. Tente novamente.");
+        }
+    }
+
+    UsuarioDAO dao = new UsuarioDAO();
+
+    if(dao.alterarSenha(novaSenha, usuario.getEmail())){
+        System.out.println("Senha alterada com sucesso!");
+    }else {
+        System.out.println("Não foi possível alterar a senha.");
+    }
+}
+
+public static void menuDados(Usuario usuario){
+    Scanner sc = new Scanner(System.in);
+    int opcao;
+    System.out.println("1-Alterar senha");
+    System.out.println("2-finalizar");
+    opcao = sc.nextInt();
+
+    switch (opcao){
+        case 1:
+            alterarSenha(usuario);
+            break;
+
+        case 2:
+            System.out.println("Programa Finalizado");
+            break;
+    }
+
 }

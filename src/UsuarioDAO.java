@@ -119,6 +119,7 @@ public class UsuarioDAO {
             int linhasAlteradas = ps.executeUpdate();
 
             return linhasAlteradas > 0;
+
         }catch (SQLException e) {
             e.printStackTrace();
         }
