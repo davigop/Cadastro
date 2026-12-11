@@ -174,7 +174,7 @@ public static void menuUsuario(Usuario usuario){
     int opcao;
 
     System.out.println("======================");
-    System.out.println("     ÁREA DO USUÁRIO");
+    System.out.println("   ÁREA DO USUÁRIO");
     System.out.println("======================");
 
     System.out.println("1-Ver meus dados");
@@ -209,10 +209,9 @@ public static void alterarSenha(Usuario usuario) {
     boolean senhaAtual = false;
 
     String novaSenha = "";
-    String senhaAntiga = "";
-
-    while(!senhaAtual || senhaAntiga.equals("9999")) {
-        System.out.println("Use '9999' para parar.");
+    String senhaAntiga;
+    //confirmar senha atual para alterar senha
+    while(!senhaAtual) {
         System.out.println("Digite sua senha atual.");
         senhaAntiga = sc.nextLine();
 
@@ -227,7 +226,7 @@ public static void alterarSenha(Usuario usuario) {
         }
     }
 
-
+    //digitar nova senha
     while (!senhaValida) {
         System.out.println("Digite sua nova senha: ");
         novaSenha = sc.nextLine();
@@ -238,10 +237,29 @@ public static void alterarSenha(Usuario usuario) {
             System.out.println("Senha inválida. Tente novamente.");
         }
     }
+    //confirmação de nova senha
+    String confirmarSenha;
+    boolean confirmacaoValida = false;
 
+    while (!confirmacaoValida) {
+
+        System.out.println("Confirme sua nova senha:");
+        confirmarSenha = sc.nextLine();
+
+        if (novaSenha.equals(confirmarSenha)) {
+            System.out.println("Senha confirmada");
+            confirmacaoValida = true;
+
+        } else {
+
+            System.out.println("As senhas não coincidem. Tente novamente.");
+        }
+    }
+    //trocar a senha no banco de dados
     UsuarioDAO dao = new UsuarioDAO();
 
     if(dao.alterarSenha(novaSenha, usuario.getEmail())){
+        usuario.setSenha(novaSenha);
         System.out.println("Senha alterada com sucesso!");
     }else {
         System.out.println("Não foi possível alterar a senha.");
